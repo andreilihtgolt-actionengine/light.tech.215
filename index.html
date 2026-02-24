@@ -30,6 +30,81 @@
             line-height: 1.65;
         }
 
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, .06);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            color: #111827;
+        }
+
+        .logo-icon {
+            font-size: 26px;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .logo-text strong {
+            font-weight: 800;
+        }
+
+        .logo-text small {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            background: rgba(37, 99, 235, .1);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .author {
+            font-size: 14px;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .author span {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 640px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .author {
+                font-size: 13px;
+            }
+        }
+
         .container {
             max-width: 920px;
             margin: 40px auto;
@@ -226,6 +301,23 @@
 </head>
 
 <body>
+    <header class="site-header">
+        <div class="header-container">
+
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div class="logo-text">
+                    <strong>Light Tech</strong>
+                    <small>215</small>
+                </div>
+            </div>
+
+            <div class="author">
+                Автор курса — <span>Андрей Лихтгольц</span>
+            </div>
+
+        </div>
+    </header>
 
     <div class="container">
 
