@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Установка Python и PyCharm</title>
+
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(120deg, #eef2ff, #f8fafc);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 40px auto;
+            padding: 0 20px 80px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 18px 0 6px;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #374151;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        ul,
+        ol {
+            padding-left: 22px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 14px 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 15px;
+            margin: 12px 0;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .note {
+            background: #eef2ff;
+            border-left: 5px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin: 16px 0;
+        }
+
+        .success {
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+
+        .downloads {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .download-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .9)) padding-box,
+                linear-gradient(135deg, #c7d2fe, #93c5fd) border-box;
+            border: 1px solid transparent;
+            transition: all .25s ease;
+            box-shadow:
+                0 10px 26px rgba(0, 0, 0, .06),
+                inset 0 1px 0 rgba(255, 255, 255, .7);
+            overflow: hidden;
+        }
+
+        .download-card strong {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+
+        .download-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, .18), transparent 60%);
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, .1),
+                inset 0 1px 0 rgba(255, 255, 255, .7);
+        }
+
+        .download-card:hover::after {
+            opacity: 1;
+        }
+
+        .download-card:active {
+            transform: translateY(-1px) scale(.99);
+        }
+
+        /* Иконки ОС */
+        .download-card::before {
+            content: "💻";
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 22px;
+            opacity: .25;
+        }
+
+        /* Иконки под конкретные платформы */
+        .download-card.windows::before {
+            content: "🪟";
+        }
+
+        .download-card.mac::before {
+            content: "🍎";
+        }
+
+        .download-card.linux::before {
+            content: "🐧";
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Установка Python и PyCharm</h1>
+
+        <section>
+            <h2>🐍 1. Установка Python</h2>
+
+            <p>
+                Перейдите на страницу:
+                <a href="https://www.python.org/downloads/" target="_blank">
+                    https://www.python.org/downloads/
+                </a>
+                и нажмите кнопку <strong>Download</strong>.
+            </p>
+            <img src="./images/banner.avif" alt="banner" style="width: 100%; border-radius: 10px; margin: 16px 0;">
+            <div class="note">
+                Браузер автоматически определит вашу операционную систему.
+            </div>
+
+            <h3>Windows</h3>
+            <p>
+                Отметьте все пункты <strong>(Use admin privileges when installing py.exe и Add python.exe to
+                    PATH)</strong> и нажмите
+                <strong>Install Now</strong>.
+            </p>
+            <img src="./images/windows.avif" alt="Windows installation"
+                style="width: 100%; border-radius: 10px; margin: 16px 0;">
+
+            <h3>macOS</h3>
+            <p>
+                Примите условия лицензии и завершите установку.
+            </p>
+        </section>
+
+        <section>
+            <h2>💻 2. Установка PyCharm CE</h2>
+
+            <p>
+                Скачайте и установите <strong>PyCharm Community Edition</strong>.
+            </p>
+
+            <div class="downloads">
+
+                <a class="download-card windows" href="https://www.jetbrains.com/pycharm/download/#section=windows"
+                    target="_blank">
+                    <strong>Windows</strong>
+                    exe · x86_64
+                </a>
+
+                <a class="download-card mac" href="https://www.jetbrains.com/pycharm/download/#section=mac"
+                    target="_blank">
+                    <strong>macOS Apple Silicon</strong>
+                    M1 / M2 / M+ · dmg
+                </a>
+
+                <a class="download-card mac" href="https://www.jetbrains.com/pycharm/download/#section=mac"
+                    target="_blank">
+                    <strong>macOS Intel</strong>
+                    Intel · dmg
+                </a>
+
+                <a class="download-card linux" href="https://www.jetbrains.com/pycharm/download/#section=linux"
+                    target="_blank">
+                    <strong>Linux</strong>
+                    tar.gz · x86_64
+                </a>
+
+            </div>
+
+            <div class="note">
+                На macOS откройте <strong>About This Mac</strong> → поле <strong>Chip</strong>.
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 3. Первый запуск</h2>
+
+            <ol>
+                <li>Нажмите <strong>New Project</strong></li>
+                <img src="./images/pycharm.avif" alt="first launch"
+                    style="width: 100%; border-radius: 10px; margin: 16px 0;">
+                <li>Название проекта: <strong>Test</strong></li>
+                <img src="./images/second.avif" alt="second step"
+                    style="width: 100%; border-radius: 10px; margin: 16px 0;">
+                <li>Включите <strong>Create a welcome script</strong></li>
+                <li>Нажмите <strong>Create</strong></li>
+                <li>Запустите проект <strong>Зеленый треугольник Play</strong></li>
+            </ol>
+
+            <p>Внизу появится сообщение:</p>
+            <img src="./images/helloPy.avif" alt="hello PyCharm"
+                style="width: 100%; border-radius: 10px; margin: 16px 0;">
+
+            <pre><code>Hi, PyCharm</code></pre>
+
+            <div class="success">
+                🎉 Поздравляем! Всё установлено и готово к работе.
+            </div>
+        </section>
+
+        <section>
+            <h2>🆘 Нужна помощь?</h2>
+
+            <p>Напишите мне в <strong>Telegram</strong>, указав:</p>
+
+            <ul>
+                <li>Имя</li>
+                <li>Описание проблемы</li>
+            </ul>
+        </section>
+
+        <footer>
+            © 2026 · Light Tech 215 · Все права защищены
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
